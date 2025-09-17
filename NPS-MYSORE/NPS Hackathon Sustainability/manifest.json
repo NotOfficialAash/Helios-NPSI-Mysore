@@ -1,0 +1,19 @@
+{
+    "name": "Ecosis",
+    "version": "1.1",
+    "manifest_version": 3,
+    "description": "Gives you a sustainability score for your product",
+
+    "action": {
+        "default_title": "Get pages source",
+        "default_popup": "index.html"
+    },
+
+    "permissions": [
+    "cookies",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "tabs"
+    ]
+}

@@ -1,0 +1,105 @@
+{
+	"carbonmaterials": {
+		"Cotton": 5.0,
+    	"Polyester": 9.5,
+    	"Nylon": 10.0,
+    	"Wool": 12.0,
+    	"Viscose": 5.0,
+    	"Acrylic": 7.5,
+    	"Elastane": 11.0,
+    	"Linen": 2.5,
+    	"Silk": 10.5,
+    	"Hemp": 2.0,
+    	"Spandex": 11.0
+  	},
+
+	"watermaterials": {
+    	"Cotton": {
+    		"green_water": 7000,
+      		"blue_water": 10000,
+      		"grey_water": 2500
+    	},
+
+    	"Polyester": {
+      		"green_water": 50,
+      		"blue_water": 150,
+      		"grey_water": 100
+    	},
+
+    	"Nylon": {
+      		"green_water": 60,
+      		"blue_water": 200,
+      		"grey_water": 150
+    	},
+
+    	"Wool": {
+      		"green_water": 3000,
+      		"blue_water": 5000,
+      		"grey_water": 1000
+    	},
+
+    	"Viscose": {
+      		"green_water": 1000,
+      		"blue_water": 3000,
+      		"grey_water": 1500
+    	},
+
+    	"Acrylic": {
+      		"green_water": 100,
+      		"blue_water": 300,
+      		"grey_water": 200
+    	},
+
+    	"Elastane": {
+      		"green_water": 80,
+      		"blue_water": 250,
+      		"grey_water": 150
+    	},
+
+    	"Linen": {
+      		"green_water": 2500,
+      		"blue_water": 1500,
+      		"grey_water": 500
+    	},
+
+    	"Silk": {
+      		"green_water": 2000,
+      		"blue_water": 4000,
+      		"grey_water": 1200
+    	},
+
+    	"Hemp": {
+      		"green_water": 3000,
+      		"blue_water": 1000,
+      		"grey_water": 300
+    	}
+  	},
+
+  	"water": {
+    	"green_water": 0.3,
+    	"blue_water": 1.5,
+    	"grey_water": 2.0
+  	},
+
+  	"vehicles": {
+    	"Motorcycle (100-150cc)": 45,
+    	"Scooter (electric)": 80,
+    	"Small Van (e.g., Maruti Omni)": 15,
+    	"Mid-size Van (e.g., Tata Ace)": 14,
+    	"Pickup Truck (e.g., Mahindra Bolero Pickup)": 13,
+    	"Small Truck (e.g., Tata 407)": 8,
+    	"Medium Truck (e.g., Eicher Pro 1049)": 7,
+    	"Electric Van (e.g., Tata Ace EV)": 100,
+    	"Bicycle Delivery": "Infinity",
+    	"Three-Wheeler Cargo (e.g., Piaggio Ape)": 27,
+    	"Cargo Plane": 0.2
+ 	},
+
+  	"fuels": {
+    	"Petrol": 2.31,
+    	"Diesel": 2.68,
+    	"Electricity": 0.0,
+    	"Human-powered": 0.0,
+    	"Jet Fuel (Aviation Turbine Fuel)": 3.16
+  	}
+}
