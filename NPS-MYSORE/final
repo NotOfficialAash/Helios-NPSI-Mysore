@@ -1,0 +1,118 @@
+#main calculations start here
+weight = input("Enter Weight of Product: ")
+ounces=weight.split()
+weight=float(ounces[0])
+if ounces[1].lower()=="ounces":
+    weight*=28.3495
+else:
+    weight*=453.952
+x = input("Enter Material(s): ")
+
+#carbon emission
+def materialconstant(x):
+    z = list(carbonmaterials.keys())
+    y = list(carbonmaterials.values())
+    L = x.split()
+    L2 = []
+    for b in range(len(L)):
+        for i in range(len(y)):
+            if L[b].lower() == z[i].lower():
+                L2.append(y[i])
+    ab = 0
+    if len(L2) > 1:
+        for j in range(len(L2)):
+            r = L2[j] / sum(L2)
+            ab += L2[j] * r
+    else:
+        ab = L2[0]
+    # ab is carbon emission factor of materials in KG
+    return ab
+
+emission1 = materialconstant(x) * (weight / 1000)  
+
+#water emission
+#weightage takes the emission constant of different water types for a material and calculates the combined constant during synthesis
+def weightage(green,blue,grey):
+    final=(green*0.3)+(blue*1.5)+(grey*2)
+    return final
+#calculates final costant of combined constants of materials
+def weightages(x):
+    k=x.split()
+    v=list(watermaterials.keys())
+    e=len(v)
+    ball=[]
+    for i in range(len(k)):
+        for z in range(e):
+            if k[i].lower()==v[z].lower():
+                t=list(list(watermaterials.values())[z].values())
+                ball.append(weightage(t[0],t[1],t[2]))
+    return(ball)
+def WaterEmission(balls):
+    res=0
+    for i in range(len(balls)):
+        res+=balls[i]*(balls[i]/sum(balls))
+    return res
+FinalWaterEmission=(WaterEmission(weightages(x)))*(weight/1000)
+#Fuel emission
+def FuelConstant():
+    p = random.uniform(50,1000)
+    print("Enter Travel Distance in km: ",p)
+    print()
+    if p <= 10:
+        mileage = vehicles["Bicycle Delivery"]
+        fuel = fuels["Human-powered"]
+    elif p <= 20:
+        mileage = vehicles["Motorcycle (100-150cc)"]
+        fuel = fuels["Petrol"]
+    elif p <= 100:
+        mileage = vehicles["Mid-size Van (e.g., Tata Ace)"]
+        fuel = fuels["Diesel"]
+    elif p <= 1000:
+        mileage = vehicles["Medium Truck (e.g., Eicher Pro 1049)"]
+        fuel = fuels["Diesel"]
+    else:
+        mileage = vehicles["Cargo Plane"]
+        fuel = fuels["Jet Fuel (Aviation Turbine Fuel)"]
+    return fuel * (p / mileage)
+
+emission2 = FuelConstant()
+print(f"Transport emissions (kg CO₂e): {emission2}")
+print()
+print(f"Material emissions (kg CO₂e): {emission1}")
+print()
+print("Water Emissions  (kg H₂Oe liter factor): ",FinalWaterEmission)
+print()
+print()
+
+Total = emission1 + emission2
+print(f"Total Carbon footprint: {Total:.2f} kg CO₂e")
+total1=FinalWaterEmission/100
+print("Total Water Footprint: ",total1,"kg H₂Oe")
+print()
+print()
+
+#sustainability scores
+WaterSus=round(total1)
+CarbonSus=round(Total)
+CScore=((50*CarbonSus)/500)
+print("Weight in grams",weight)
+if (100-WaterSus)>0 and (100-WaterSus)<100:
+    print("Water Sustainability Score is",100-WaterSus)
+else:
+    print("Water Margin too large")
+if (100-CScore)>0 and (100-CScore)<100:
+    print("Carbon Sustainability Score is",100-CScore)
+else:
+    print("Carbon Margin too large")
+print()
+if ((100-WaterSus)>0 and (100-WaterSus)<100) and (100-CScore)>0 and (100-CScore)<100:
+    average=round(((100-CScore)+(100-WaterSus))/2)
+elif ((100-WaterSus)>0 and (100-WaterSus)<100):
+    average=100-WaterSus
+elif (100-CScore)>0 and (100-CScore)<100:
+    average=100-CScore
+else:
+    average="Cannot be determined"
+print("Overall sustainability score is",average)
+print()
+print()

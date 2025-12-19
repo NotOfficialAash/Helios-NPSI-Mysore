@@ -1,0 +1,35 @@
+{
+    "manifest_version" : 3,
+    "name" : "Ecosis",
+    "version" : "1.0.0.0",
+    "description" : "Ecosis helps you make your shopping sustainable by rating the sustainability of the products you're planning to buy.",
+    
+    "incognito" : "not_allowed",
+    "minimum_chrome_version" : "88",
+
+    "icons" : {
+        "16" : "assets/logo_16x16.png",
+        "32" : "assets/logo_32x32.png",
+        "48" : "assets/logo_48x48.png",
+        "128" : "assets/logo_128x128.png"
+    },
+
+    "permissions" : [
+        "activeTab"
+    ],
+
+    "host_permissions" : [
+        "https://www.amazon.*/*"
+    ],
+
+    "action" : {
+        "default_title" : "Ecosis",
+        "default_popup" : "popup.html",
+        "default_icon" : {
+            "16" : "assets/logo_16x16.png",
+            "32" : "assets/logo_32x32.png",
+            "48" : "assets/logo_48x48.png",
+            "128" : "assets/logo_128x128.png"
+        }
+    }
+}

@@ -1,0 +1,112 @@
+/*
+=============================================================================
+Application: Ecosis
+File: popup.css
+Author(s):
+    - V Ryan Saket Reddy.
+    - Aashrith Srinivasa.
+Description:
+    Core stylesheet for the Ecosis extension UI.
+    Defines layout, typography, theme colors, and component styling.
+=============================================================================
+*/
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 550px;
+    height: 700px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.extension-wrapper {
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    overflow-y: auto;
+    color: #ffffff;
+    background-color: #373740;
+
+    font-family: "Lexend", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.app-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-name {
+    font-family: "Indie Flower", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 4vw;
+}
+
+.logo {
+    width: 5vw;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.noscript-error {
+    font-family: "Lexend", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
+    font-style: normal;
+}
+
+.gauge-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.gauge-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.gauge-row .gauge-card {
+    flex: 1; /* Equal width for water & carbon */
+}
+
+.gauge-card {
+    background: #26262c;
+    border-radius: 15px;
+    padding: 10px;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gauge-card:hover {
+    box-shadow: 0 0 15px rgba(0, 255, 100, 0.4);
+}
+
+.gauge {
+    width: 100%;
+    height: 180px; /* Same height everywhere */
+    overflow: hidden;
+}
+
+.gauge-title {
+    margin-bottom: 12px;
+}
